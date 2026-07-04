@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pooja M | AI Engineer • UI/UX • Full‑Stack</title>
+  <meta name="description" content="Pooja Madeswaran — AI Engineer, UI/UX Designer, Full‑Stack Developer. Projects in ML, NLP, Computer Vision, Generative AI, and product prototyping." />
+
+  <style>
+    :root{
+      --bg:#07050e;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.09);
+      --text:#f5f2ff;
+      --muted: rgba(245,242,255,.72);
+      --border: rgba(255,255,255,.12);
+
+      --p1:#a855f7;  /* purple */
+      --p2:#7c3aed;  /* deep purple */
+      --p3:#22d3ee;  /* cyan accent */
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      background:
+        radial-gradient(1000px 500px at 20% 0%, rgba(168,85,247,.25), transparent 55%),
+        radial-gradient(800px 500px at 90% 10%, rgba(34,211,238,.18), transparent 50%),
+        radial-gradient(900px 600px at 50% 110%, rgba(124,58,237,.18), transparent 55%),
+        var(--bg);
+      color:var(--text);
+    }
+
+    a{color:inherit; text-decoration:none}
+    .container{width:min(1100px, 92vw); margin:0 auto}
+
+    /* Top nav */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,5,14,.55);
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center;
+      font-weight:800; letter-spacing:.3px;
+    }
+    .brand .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--p1), var(--p3));
+      box-shadow: 0 0 20px rgba(168,85,247,.55);
+    }
+    .nav-links{
+      display:flex; gap:18px; flex-wrap:wrap;
+      color:var(--muted); font-weight:600; font-size:14px;
+    }
+    .nav-links a:hover{color:var(--text)}
+
+    /* Buttons */
+    .btns{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      border:1px solid var(--border);
+      padding:11px 14px;
+      border-radius:14px;
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      font-weight:700;
+      box-shadow: none;
+      transition:.18s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.06)}
+    .btn.primary{
+      border:none;
+      background: linear-gradient(135deg, var(--p1), var(--p2));
+      box-shadow: 0 18px 45px rgba(124,58,237,.25);
+    }
+    .btn.primary:hover{filter:saturate(1.1) brightness(1.02)}
+    .btn.ghost{
+      background: rgba(255,255,255,.02);
+    }
+
+    /* Hero */
+    .hero{padding:56px 0 24px}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.4fr .9fr;
+      gap:26px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns:1fr}
+    }
+
+    .card{
+      background: var(--panel);
+      border:1px solid var(--border);
+      border-radius:22px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-left{padding:26px}
+    .tag{
+      display:inline-flex; gap:10px; align-items:center;
+      font-size:13px; font-weight:800;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: rgba(245,242,255,.86);
+    }
+    .tag span{
+      display:inline-block; width:7px; height:7px; border-radius:99px;
+      background: var(--p3);
+      box-shadow:0 0 18px rgba(34,211,238,.4);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size:44px;
+      line-height:1.05;
+      letter-spacing:-.7px;
+    }
+    @media (max-width: 540px){ h1{font-size:36px} }
+    .subtitle{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.55;
+      margin:0 0 18px;
+    }
+
+    .badges{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin:16px 0 20px;
+    }
+    .badge{
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      font-weight:800;
+      font-size:13px;
+      color: rgba(245,242,255,.86);
+    }
+
+    .hero-right{padding:22px}
+    .profile{
+      display:flex; flex-direction:column; gap:14px;
+      height:100%;
+      justify-content:space-between;
+    }
+    .mini{
+      padding:14px;
+      border-radius:18px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .mini h3{margin:0 0 6px; font-size:14px; letter-spacing:.2px}
+    .mini p{margin:0; color:var(--muted); font-size:14px; line-height:1.5}
+
+    /* Sections */
+    section{padding:22px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px;
+      margin:6px 0 14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:22px;
+      letter-spacing:-.3px;
+    }
+    .section-title p{margin:0; color:var(--muted); font-size:14px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 980px){ .grid{grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 620px){ .grid{grid-template-columns: 1fr;} }
+
+    .tile{
+      padding:16px;
+      border-radius:20px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.03);
+    }
+    .tile h3{margin:0 0 6px; font-size:16px}
+    .tile .meta{color:var(--muted); font-size:13px; margin-bottom:10px; line-height:1.4}
+    .pill-row{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px}
+    .pill{
+      font-size:12px;
+      font-weight:800;
+      color: rgba(245,242,255,.86);
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.02);
+    }
+    .tile .btns .btn{padding:9px 12px; border-radius:12px; font-size:13px}
+
+    /* Two-column blocks */
+    .two{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 860px){ .two{grid-template-columns:1fr} }
+
+    .list{
+      margin:10px 0 0;
+      padding:0 0 0 18px;
+      color: rgba(245,242,255,.86);
+      line-height:1.55;
+    }
+    .list li{margin:8px 0}
+    .muted{color:var(--muted)}
+
+    /* Footer */
+    footer{
+      padding:26px 0 40px;
+      color:var(--muted);
+      text-align:center;
+      font-size:13px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>POOJA M</span>
+      </div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#awards">Awards</a>
+        <a href="#certs">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="card hero-left">
+        <div class="tag"><span></span> Available for opportunities • Salem, Tamil Nadu, India</div>
+        <h1>AI Engineer • UI/UX Designer • Full‑Stack Developer</h1>
+        <p class="subtitle">
+          I’m <strong>Pooja Madeswaran</strong>, a final‑year B.E. <strong>Computer Science & Design</strong> student (CGPA <strong>8.7</strong>).
+          I build real‑world AI solutions with product thinking — from <strong>NLP</strong> and <strong>Computer Vision</strong> to
+          <strong>Generative AI</strong>, <strong>web apps</strong>, and <strong>prototype development</strong>.
+        </p>
+
+        <div class="badges">
+          <div class="badge">6+ AI Projects Built</div>
+          <div class="badge">SIH National Presenter</div>
+          <div class="badge">UI/UX Award Winner</div>
+          <div class="badge">10+ Certifications</div>
+        </div>
+
+        <div class="btns">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn ghost" href="https://drive.google.com/drive/folders/1Nf1fhWL3FExQrfBNwWbJKa17lBUcKU9k" target="_blank" rel="noopener noreferrer">Projects Drive Folder</a>
+          <a class="btn" href="https://drive.google.com/drive/folders/1UQLaSvQTxXJ24hDUKALkp8YLoxLu6vTe" target="_blank" rel="noopener noreferrer">Certifications Folder</a>
+        </div>
+      </div>
+
+      <div class="card hero-right">
+        <div class="profile">
+          <div class="mini">
+            <h3>Core Strength</h3>
+            <p>AI engineering + UX design thinking — I can take an idea from <strong>research → prototype → model → product</strong>.</p>
+          </div>
+          <div class="mini">
+            <h3>Primary Domains</h3>
+            <p class="muted">NLP • Computer Vision • GenAI • Accessibility • Smart Mobility • Cultural Tech</p>
+          </div>
+          <div class="mini">
+            <h3>Quick Links</h3>
+            <div class="btns">
+              <a class="btn" href="https://github.com/Pooja-123445" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn" href="https://www.linkedin.com/in/pooja-madeswaran-2415a5340" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a class="btn" href="mailto:pooja.24csd@sonatech.ac.in">Email</a>
+              <a class="btn" href="tel:+918122517070">Call</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Projects</h2>
+          <p>Case-study style projects with AI + product mindset.</p>
+        </div>
+        <div class="btns">
+          <a class="btn" href="https://drive.google.com/drive/folders/1Nf1fhWL3FExQrfBNwWbJKa17lBUcKU9k" target="_blank" rel="noopener noreferrer">Open Projects Drive</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="tile">
+          <h3>TamilVerse — Emotionally Adaptive AI Agent (Featured)</h3>
+          <div class="meta">LLM • NLP • Computer Vision • Adaptive Learning • 2025–2026</div>
+          <div class="pill-row">
+            <span class="pill">Python</span><span class="pill">TensorFlow</span><span class="pill">NLP</span><span class="pill">CV</span><span class="pill">REST API</span>
+          </div>
+          <div class="meta">
+            Emotion-aware learning agent for Tamil language + cultural preservation, using camera-based emotion detection and adaptive difficulty.
+          </div>
+          <div class="btns">
+            <a class="btn" href="https://github.com/Pooja-123445" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://drive.google.com/drive/folders/1Nf1fhWL3FExQrfBNwWbJKa17lBUcKU9k" target="_blank" rel="noopener noreferrer">Project Files</a>
+          </div>
+        </div>
+
+        <div class="tile">
+          <h3>Kolam Verse — AI Cultural Platform (SIH)</h3>
+          <div class="meta">Generative AI • React • Node • National-level SIH • 2025</div>
+          <div class="pill-row">
+            <span class="pill">GenAI</span><span class="pill">React</span><span class="pill">Node.js</span><span class="pill">UI/UX</span>
+          </div>
+          <div class="meta">
+            AI-powered digital art platform preserving Tamil Kolam culture; presented at Smart India Hackathon (Govt. level).
+          </div>
+          <div class="btns">
+            <a class="btn" href="https://github.com/Pooja-123445" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://drive.google.com/drive/folders/1Nf1fhWL3FExQrfBNwWbJKa17lBUcKU9k" target="_blank" rel="noopener noreferrer">Project Files</a>
+          </div>
+        </div>
+
+        <div class="tile">
+          <h3>EmpowerGrid — AI Business Partner (2nd Prize)</h3>
+          <div class="meta">GenAI • ML insights • Mentorship matching • 2024–2025</div>
+          <div class="pill-row">
+            <span class="pill">Python</span><span class="pill">Scikit‑learn</span><span class="pill">Figma</span><span class="pill">REST API</span>
+          </div>
+          <div class="meta">
+            AI platform for women entrepreneurs with market insights + guidance; complete UI/UX prototype in Figma.
+          </div>
+          <div class="btns">
+            <a class="btn" href="https://github.com/Pooja-123445" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://drive.google.com/drive/folders/1Nf1fhWL3FExQrfBNwWbJKa17lBUcKU9k" target="_blank" rel="noopener noreferrer">Project Files</a>
+          </div>
+        </div>
+
+        <div class="tile">
+          <h3>Gram Pulse — AI Farmer Assistant</h3>
+          <div class="meta">NLP • Regional language support • 2024</div>
+          <div class="pill-row">
+            <span class="pill">Python</span><span class="pill">NLP</span><span class="pill">PyTorch</span><span class="pill">REST API</span>
+          </div>
+          <div class="meta">
+            Conversational assistant for farmers: crop suggestions, weather forecasting, and market insights in regional languages.
+          </div>
+          <div class="btns">
+            <a class="btn" href="https://github.com/Pooja-123445" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://drive.google.com/drive/folders/1Nf1fhWL3FExQrfBNwWbJKa17lBUcKU9k" target="_blank" rel="noopener noreferrer">Project Files</a>
+          </div>
+        </div>
+
+        <div class="tile">
+          <h3>AI Traffic Management System</h3>
+          <div class="meta">CV • Deep Learning • Signal optimization • 2024</div>
+          <div class="pill-row">
+            <span class="pill">OpenCV</span><span class="pill">TensorFlow</span><span class="pill">Python</span><span class="pill">Computer Vision</span>
+          </div>
+          <div class="meta">
+            Real-time traffic signal optimization via vehicle detection, density estimation, and congestion scoring.
+          </div>
+          <div class="btns">
+            <a class="btn" href="https://github.com/Pooja-123445" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://drive.google.com/drive/folders/1Nf1fhWL3FExQrfBNwWbJKa17lBUcKU9k" target="_blank" rel="noopener noreferrer">Project Files</a>
+          </div>
+        </div>
+
+        <div class="tile">
+          <h3>Emergency Communication Bridge (Accessibility)</h3>
+          <div class="meta">Multimodal AI • Sign language + Emotion • 2024</div>
+          <div class="pill-row">
+            <span class="pill">Deep Learning</span><span class="pill">Multimodal</span><span class="pill">CV</span><span class="pill">Accessibility</span>
+          </div>
+          <div class="meta">
+            Assistive system combining sign-language recognition and emotion detection for emergency communication.
+          </div>
+          <div class="btns">
+            <a class="btn" href="https://github.com/Pooja-123445" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href="https://drive.google.com/drive/folders/1Nf1fhWL3FExQrfBNwWbJKa17lBUcKU9k" target="_blank" rel="noopener noreferrer">Project Files</a>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+      <div class="tile">
+        <h3>Want to explore everything?</h3>
+        <div class="meta">All project files, demos, screenshots, and documents are available in your Drive folder.</div>
+        <div class="btns">
+          <a class="btn primary" href="https://drive.google.com/drive/folders/1Nf1fhWL3FExQrfBNwWbJKa17lBUcKU9k" target="_blank" rel="noopener noreferrer">Open Projects Drive Folder</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Skills</h2>
+          <p>AI + UX + full‑stack — with prototype development as a core strength.</p>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="tile">
+          <h3>AI / ML</h3>
+          <ul class="list">
+            <li>Machine Learning, Deep Learning, NLP, Computer Vision</li>
+            <li>Generative AI, LLM-based agents, Prompt Engineering</li>
+            <li>TensorFlow, PyTorch, Scikit‑learn, Pandas, NumPy</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <h3>UI/UX + Prototype Development</h3>
+          <ul class="list">
+            <li><strong>Prototype Development</strong> (high‑fidelity interactive prototypes)</li>
+            <li>Figma, Adobe XD, user research, journey mapping, wireframing</li>
+            <li>Usability testing, accessibility awareness (WCAG 2.2)</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <h3>Development</h3>
+          <ul class="list">
+            <li>React.js, Next.js, Tailwind CSS, HTML5, CSS3, JavaScript, TypeScript</li>
+            <li>Node.js, Express.js, REST APIs, API integration</li>
+            <li>MySQL, MongoDB, PostgreSQL, SQLite</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <h3>Tools / Cloud</h3>
+          <ul class="list">
+            <li>Git, GitHub, Postman, VS Code, Jupyter, Google Colab</li>
+            <li>Google Cloud (Skill Badges / learning)</li>
+            <li>Agile mindset, communication, teamwork</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Internships</h2>
+          <p>Real work with deliverables + documentation + recognition letters.</p>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="tile">
+          <h3>Web Development Intern — InAmigos Foundation</h3>
+          <div class="meta">Remote • Jan 2026 – May 2026</div>
+          <ul class="list">
+            <li>Built a responsive NGO awareness website (HTML, CSS, JavaScript)</li>
+            <li>Performed UX + performance analysis with documentation and improvements</li>
+            <li>Created Figma-style highlight design documentation</li>
+            <li><strong>Received:</strong> Letter of Recommendation, Letter of Appreciation, Certificate of Completion</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <h3>UI/UX Design Intern — ThiranX</h3>
+          <div class="meta">Remote • Feb 2026 – May 2026</div>
+          <ul class="list">
+            <li>Designed user‑centric interfaces and high‑fidelity prototypes</li>
+            <li>User research, wireframes, user journeys, interactive prototypes</li>
+            <li>Applied accessibility considerations and responsive components</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section id="awards">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Awards & Recognition</h2>
+          <p>Proof of impact across hackathons, papers, and competitions.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="tile">
+          <h3>1st Prize — UI/UX Design</h3>
+          <div class="meta">Pixel Era UI Design Event</div>
+        </div>
+        <div class="tile">
+          <h3>2nd Prize — Paper Presentation</h3>
+          <div class="meta">EmpowerGrid AI Platform</div>
+        </div>
+        <div class="tile">
+          <h3>3rd Prize — International Paper</h3>
+          <div class="meta">ICTCIT 2025 • SRM University, Chennai</div>
+        </div>
+        <div class="tile">
+          <h3>National Presenter — Smart India Hackathon</h3>
+          <div class="meta">Government-level national stage</div>
+        </div>
+        <div class="tile">
+          <h3>Shortlisted — Flipkart Women’s Internship</h3>
+          <div class="meta">GWC 7.0 • National selection</div>
+        </div>
+        <div class="tile">
+          <h3>Published Co‑Author</h3>
+          <div class="meta">“Mounathin Satham” • JEC Publication</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Certifications</h2>
+          <p>Verified learning across AI, cloud, security, data, and design.</p>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://drive.google.com/drive/folders/1UQLaSvQTxXJ24hDUKALkp8YLoxLu6vTe" target="_blank" rel="noopener noreferrer">
+            Open Certifications Drive
+          </a>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="tile">
+          <h3>Generative AI / LLM</h3>
+          <ul class="list">
+            <li>Certified LLM Security Professional — Completion</li>
+            <li>Coursera — Google AI Essentials (Certificate claimed)</li>
+            <li>Udemy — ChatGPT for Data Science (Completed)</li>
+            <li>Kaggle — AI Agents Course (Capstone)</li>
+            <li>Gen AI Career Accelerator — Generative AI</li>
+          </ul>
+          <p class="muted" style="margin:10px 0 0">All certificates are available in the Drive folder.</p>
+        </div>
+
+        <div class="tile">
+          <h3>Cloud / Data / Micro‑Internships</h3>
+          <ul class="list">
+            <li>Google Cloud Skill Badge — Data for ML APIs</li>
+            <li>Microsoft — AI Skill Fest & AI Skill Passport (EY + Microsoft)</li>
+            <li>Tata Forage — Cybersecurity Analyst Job Simulation (Micro‑internship)</li>
+            <li>Tata Forage — GenAI‑powered Data Analytics Job Simulation (Micro‑internship)</li>
+            <li>Google Campus Crew — Participation/Certificate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <div>
+          <h2>Contact</h2>
+          <p>Let’s build something meaningful — AI + UX with real execution.</p>
+        </div>
+      </div>
+
+      <div class="tile">
+        <div class="btns">
+          <a class="btn primary" href="mailto:pooja.24csd@sonatech.ac.in">Email Me</a>
+          <a class="btn" href="tel:+918122517070">Call: +91 81225 17070</a>
+          <a class="btn" href="https://www.linkedin.com/in/pooja-madeswaran-2415a5340" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn" href="https://github.com/Pooja-123445" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn" href="https://drive.google.com/drive/folders/1Nf1fhWL3FExQrfBNwWbJKa17lBUcKU9k" target="_blank" rel="noopener noreferrer">Projects Drive</a>
+          <a class="btn" href="https://drive.google.com/drive/folders/1UQLaSvQTxXJ24hDUKALkp8YLoxLu6vTe" target="_blank" rel="noopener noreferrer">Certifications Drive</a>
+        </div>
+        <p class="muted" style="margin:14px 0 0">
+          Email: <strong>pooja.24csd@sonatech.ac.in</strong> • Phone: <strong>8122517070</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Crafted with a purple-first design system • © <span id="y"></span> Pooja M
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
